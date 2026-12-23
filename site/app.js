@@ -91,7 +91,7 @@ document.addEventListener('focusout', () => { if (renderLater) setTimeout(() => 
 const setting = () => Store.get('set:main') || {};
 const putSetting = patch => Store.put('set:main', { ...setting(), ...patch });
 const fx = () => num(setting().fx) || T.meta.fx.cadJpy;
-const swapOn = k => !!(setting().swaps || {})[k];
+const swapOn = k => { const s = setting().swaps || {}; return k in s ? !!s[k] : !!(T.swaps[k] && T.swaps[k].on); };
 const cad = a => a == null ? 0 : (a.cad != null ? a.cad : (a.jpy || 0) / fx());
 const fmtC = n => (n < 0 ? '−' : '') + 'CA$' + Math.abs(Math.round(n)).toLocaleString('en-CA');
 const fmtY = n => '¥' + Math.round(n).toLocaleString('en-CA');

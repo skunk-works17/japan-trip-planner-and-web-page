@@ -124,7 +124,7 @@ swaps: {
         { id: 'h6', t: '14:30', dur: 180, name: 'Dotonbori', q: 'Dotonbori, Osaka', img: 'dotonbori', note: 'Shinkansen to Shin-Osaka (30 min), lockers, then Dotonbori and dinner at Honolu Shinsaibashi.' },
         { id: 'h8', t: '19:15', dur: 165, name: 'Nozomi back to Tokyo', q: 'Dormy Inn Ueno Okachimachi, Tokyo', img: 'shinkansen', book: 'shinkansen', note: 'Same train as the Osaka plan.' },
       ] } } },
-  fuji: { short: 'Mount Fuji', cost: { jpy: 11600, row: 'transit', label: 'Mount Fuji day (highway bus both ways, local train and bus)' }, onLabel: 'Swap to Mount Fuji', offLabel: 'Back to the Tokyo plan', onToast: 'Saturday is now Mount Fuji', offToast: 'Back to the Tokyo plan',
+  fuji: { short: 'Mount Fuji', on: true, cost: { jpy: 11600, row: 'transit', label: 'Mount Fuji day (highway bus both ways, local train and bus)' }, onLabel: 'Swap to Mount Fuji', offLabel: 'Back to the Tokyo plan', onToast: 'Saturday is now Mount Fuji', offToast: 'Back to the Tokyo plan',
     desc: 'Go only if Friday evening’s forecast for Kawaguchiko is sunny with rain chance 20% or less. Tsukiji moves to Monday breakfast; Hamarikyu, Ginza and the palace gardens drop out. Bus fares (¥8,800 for two) are not in the budget.',
     days: {
       d6: { title: 'Mount Fuji day trip', hero: 'fuji', summary: 'Chureito Pagoda framing Fuji, Lake Kawaguchi, back for Akihabara in the evening.',
