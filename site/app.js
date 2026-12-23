@@ -547,6 +547,7 @@ async function exportIcs() {
   const text = icsText();
   let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
   if (dl) { try { await dl.save({ filename: 'japan-2027.ics', data: text }); toast('Calendar file saved. Open it to add the events.'); return; } catch (e) { if (e && e.code === 'declined') return; } }
+  if (!window.claude) { try { const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' })); const a = document.createElement('a'); a.href = url; a.download = 'japan-2027.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast('Calendar file downloaded. Open it to add the events.'); return; } catch (e) { } }
   const ov = overlay(`<div class="bar2"><span class="brand" style="font-size:18px">Calendar file</span><button class="btn sm close" data-close>Close</button></div><div class="search"><p class="small">Saving isn’t available here. Copy this text into a file named japan-2027.ics, then open it with your calendar.</p><button class="btn pri" id="copyIcs">Copy calendar text</button><textarea class="ics" readonly>${esc(text)}</textarea></div>`);
   $('#copyIcs', ov).addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); toast('Copied'); } catch (e) { $('.ics', ov).select(); toast('Select all and copy'); } });
 }

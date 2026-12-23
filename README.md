@@ -2,7 +2,9 @@
 
 A phone-first trip companion for two travellers flying Vancouver → Tokyo, **Sun 21 Feb – Mon 1 Mar 2027**: Tokyo, Kyoto and Osaka, with a Mount Fuji day.
 
-The page is live as a private Claude artifact: https://claude.ai/artifact/KfUjeXXYaEZKFnKY9WFysx
+**Live site:** https://skunk-works17.github.io/japan-trip-planner-and-web-page/ (public link, hidden from search engines)
+
+It is also a private Claude artifact for the owner: https://claude.ai/artifact/KfUjeXXYaEZKFnKY9WFysx
 
 ## What the page does
 
@@ -12,7 +14,7 @@ The page is live as a private Claude artifact: https://claude.ai/artifact/KfUjeX
 - **Money**: expected total against the CA$6,500 cap, plus a spending log.
 - **Guide** and **SOS**: short guide, emergency numbers and full-screen Japanese phrase cards.
 
-Inside the artifact, ticks, bookings, spending and swaps are saved to the artifact's shared database, so both phones see the same data. Opened anywhere else, the page saves to the browser's localStorage only.
+On the public site, ticks, bookings, spending and swaps are saved on each phone (browser storage), not shared between phones. Inside the Claude artifact they sync through its shared database.
 
 ## Layout
 
@@ -25,6 +27,8 @@ Inside the artifact, ticks, bookings, spending and swaps are saved to the artifa
 | `tools/verify.js` | Checks weekdays, stop overlaps, opening hours against the schedule, photos, and budget totals |
 | `tools/phone-test.js`, `tools/screenshots.js` | Playwright checks at phone width (390 px) |
 | `tools/photos.py`, `tools/places*.json` | Downloads place photos from Wikipedia / Wikimedia Commons |
+| `tools/credits.py` | Builds `site/credits.html`, the photo credits page |
+| `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages on every push to `main` that changes it |
 
 ## Run it locally
 
@@ -52,3 +56,7 @@ node tools/phone-test.js
 - Exchange rate used: CA$1 = ¥112.61.
 - Photos are by Wikimedia Commons contributors; `site/photos.json` lists the source file for each.
 - Nothing in this repository books or pays for anything.
+
+## Deploy
+
+Every push to `main` that changes `site/` publishes it to GitHub Pages through `.github/workflows/pages.yml`. One-time setting: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
