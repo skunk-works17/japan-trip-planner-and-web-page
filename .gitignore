@@ -1,0 +1,18 @@
+# Test screenshots and local output
+shots/
+*.log
+
+# Installed packages and build output
+node_modules/
+__pycache__/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# OS clutter
+.DS_Store

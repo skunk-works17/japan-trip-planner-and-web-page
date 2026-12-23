@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japan trip 2027</title>
+<meta name="claude:search" content="A dark, Japan-red trip planner for nine days in Tokyo, Kyoto and Osaka in late February. A 3D night scene of Mount Fuji with a bullet train opens it; then simple day timelines with photos, map links, swap and rain plans and flexible food options, a booking checklist, a live budget and spending log, a short guide, and emergency numbers with full-screen Japanese phrase cards. Like a travel itinerary app and trip notebook.">
+<meta name="theme-color" content="#121214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mon" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="7" width="36" height="26" rx="5" fill="#f4efe6"/><circle cx="20" cy="20" r="8" fill="#bc002d"/></svg>
+      <span>Japan ’27</span>
+    </div>
+    <div class="clocks" aria-live="off"><span id="clockH">Tokyo</span><span id="clockV">YVR</span></div>
+    <button class="searchbtn" id="searchBtn" aria-label="Search the plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="lbl">Search</span></button>
+    <span class="syncl"><span id="sync" class="sync" role="img" aria-label="Saved on this phone only" title="Saved on this phone only"></span><span id="syncLbl">Saved here</span></span>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <a href="#today" data-tab="today"><span class="k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a5 5 0 0 1 10 0"/><path d="M12 4v3M5.3 7.3l2 2M18.7 7.3l-2 2M2.5 15h2.5M19 15h2.5M3 19h18"/></svg></span>Today</a>
+  <a href="#days" data-tab="days"><span class="k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5q9 2.2 18 0M5 9.5h14M7.2 6.3V21M16.8 6.3V21M11 9.5v3h2v-3"/></svg></span>Days</a>
+  <a href="#bookings" data-tab="bookings"><span class="k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v2.5M5 10l7-5 7 5v10.5H5z"/><path d="M9 14.5l2.2 2.2 4-4.2"/></svg></span>Book</a>
+  <a href="#money" data-tab="money"><span class="k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.8"/><path d="M12 3.5v4.2M12 16.3v4.2"/></svg></span>Money</a>
+  <a href="#guide" data-tab="guide"><span class="k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M9 21h6M10.5 3v2M13.5 3v2M10.5 19v2M13.5 19v2"/><ellipse cx="12" cy="12" rx="6.5" ry="7"/><path d="M5.8 9.5h12.4M5.5 12h13M5.8 14.5h12.4"/></svg></span>Guide</a>
+  <a href="#sos" data-tab="sos"><span class="k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v2.5"/><circle cx="12" cy="13" r="7.5"/><path d="M4.6 12h14.8M10 16.5h4"/></svg></span>SOS</a>
+</nav>
+<main>
+  <section class="view on" id="v-today"><div class="wrap band"><h1>Japan ’27</h1><p class="muted">Loading the plan…</p></div></section>
+  <section class="view" id="v-days"></section>
+  <section class="view" id="v-bookings"></section>
+  <section class="view" id="v-money"></section>
+  <section class="view" id="v-guide"></section>
+  <section class="view" id="v-sos"></section>
+</main>
+<p class="wrap tiny" style="padding-block:20px"><span id="syncText">Saved on this phone only</span>. Photos: Wikimedia Commons contributors. Prices and rules checked 23 Dec 2026; recheck before paying.</p>
+<script src="photos.js?v=11"></script>
+<script src="data.js?v=11"></script>
+<script src="app.js?v=11"></script>
+</body>
+</html>
